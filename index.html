@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Velvet Brew | Ultra-Luxury Jaipur</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --black: #050505;
+            --gold: #d4af37;
+            --cream: #f4e8d1;
+            --white: #ffffff;
+            --grey: #1a1a1a;
+        }
+
+        /* Smooth Scroll Setup */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Custom Cursor (Desktop Only) */
+        @media (min-width: 1025px) {
+            #cursor {
+                width: 10px;
+                height: 10px;
+                background: var(--gold);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 10000;
+                mix-blend-mode: difference;
+            }
+            #cursor-follower {
+                width: 40px;
+                height: 40px;
+                border: 1px solid var(--gold);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transition: transform 0.1s ease-out;
+            }
+            body { cursor: none; }
+        }
+
+        /* Floating Badge */
+        .badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            padding: 5px 15px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        /* --- Sections --- */
+        .section {
+            padding: 100px 8%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+            will-change: transform, opacity;
+        }
+
+        .section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            line-height: 1;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .btn-gold {
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+            transition: 0.4s;
+            display: inline-block;
+            background: transparent;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* --- Menu Grid --- */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .menu-category h3 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+            padding-bottom: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .item-info h4 { font-size: 1.2rem; color: var(--white); font-family: 'Playfair Display', serif; }
+        .item-info p { font-size: 0.8rem; color: #888; }
+        .item-price { color: var(--gold); font-weight: 600; }
+
+        /* --- Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            filter: grayscale(1);
+            transition: 0.8s;
+        }
+
+        .gallery img:hover {
+            filter: grayscale(0);
+            transform: scale(1.03);
+        }
+
+        /* --- Map & Location --- */
+        .map-section {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .map-wrapper {
+            height: 400px;
+            width: 100%;
+            margin-top: 40px;
+            border: 1px solid var(--gold);
+            filter: invert(90%) hue-rotate(180deg) brightness(0.8); /* Dark Map */
+        }
+
+        /* WhatsApp Floating */
+        .wa-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+            z-index: 999;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Mobile Specific Fixes */
+        @media (max-width: 768px) {
+            .section { padding: 60px 5%; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .map-wrapper { height: 300px; }
+            .badge { display: none; }
+            .hero { background-attachment: scroll; } /* Fix for mobile lag */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <div class="badge">DEMO CONCEPT</div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Velvet Brew</h1>
+            <p style="letter-spacing: 5px; margin-bottom: 30px; font-weight: 200;">CRAFTING LUXURY IN EVERY BEAN</p>
+            <a href="https://wa.me/918306905495" class="btn-gold">Reserve Table</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 3rem; margin-bottom: 20px;">Artisan Experience</h2>
+            <p style="color: #aaa; font-weight: 200; font-size: 1.1rem;">Located in the royal heart of Jaipur, Velvet Brew is where Dubai's opulence meets world-class brewing standards. Each cup is a curated journey.</p>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" id="menu">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 60px;">The Signature Collection</h2>
+        <div class="menu-container">
+            <div class="menu-category">
+                <h3>Artisan Coffee</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Gold Flake Latte</h4>
+                        <p>Arabica infused with 24k edible gold</p>
+                    </div>
+                    <span class="item-price">₹850</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Kashmiri Saffron Brew</h4>
+                        <p>Slow dripped with organic saffron</p>
+                    </div>
+                    <span class="item-price">₹520</span>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Gourmet Sides</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Truffle Croissant</h4>
+                        <p>Black truffle butter infusion</p>
+                    </div>
+                    <span class="item-price">₹450</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Rose Pistachio Tart</h4>
+                        <p>Hand-crafted Persian pistachio cream</p>
+                    </div>
+                    <span class="item-price">₹380</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+        <h2 style="text-align: center; margin-bottom: 40px;">The Ambiance</h2>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=600" alt="Cafe">
+            <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&q=80&w=600" alt="Coffee">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=80&w=600" alt="Interior">
+            <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=80&w=600" alt="Barista">
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section class="map-section section">
+        <h2>Our Sanctuary</h2>
+        <p style="color: var(--gold); letter-spacing: 3px;">CIVIL LINES, JAIPUR</p>
+        <div class="map-wrapper">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56917.411652410884!2d75.766336!3d26.9124336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db414571737f3%3A0x8a30673e24e8445!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1709123456789!5m2!1sen!2sin" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 60px 5%; text-align: center; border-top: 1px solid var(--grey);">
+        <p style="font-size: 10px; letter-spacing: 3px; color: #555;">VELVET BREW CAFE &copy; 2025 | LUXURY DEMO</p>
+        <div style="margin-top: 20px;">
+            <a href="https://wa.me/918306905495" class="btn-gold">Contact Concierge</a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/918306905495" class="wa-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    
+    <script>
+        // 1. Optimized Smooth Scroll (Lenis)
+        const lenis = new Lenis({
+            duration: 1.5,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            touchMultiplier: 2
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 2. Optimized Intersection Observer (Scroll Reveal)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 3. Ultra-Smooth Cursor (Desktop Only)
+        if (window.innerWidth > 1024) {
+            const cursor = document.getElementById('cursor');
+            const follower = document.getElementById('cursor-follower');
+
+            window.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                // Slight delay for luxury feel
+                follower.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+            });
+        }
+    </script>
+</body>
+</html>
